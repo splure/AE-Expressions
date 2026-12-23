@@ -1,0 +1,22 @@
+[package]
+name = "ae-expressions"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[dependencies]
+eframe = { version = "=0.38.1", default-features = false, features = ["glow", "persistence", "wayland", "x11"] }
+# Not used directly; turns on colour emoji inside egui.
+epaint = { version = "=0.38.1", default-features = false, features = ["color_fonts"] }
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
